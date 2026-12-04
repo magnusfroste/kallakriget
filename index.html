@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kalla kriget – två block, en delad värld</title>
+  <meta name="description" content="Historia för åk 7–9: kalla kriget 1945–1991. Tidslinjer, en karta över blocken, orsak och följd, rymdkapplöpningen och propaganda som källa.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#2c3e57">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start -->
+    <section class="screen" id="home">
+      <h1>Kalla kriget</h1>
+      <p class="lead">1945–1991: två supermakter, två block och en mur genom Berlin. Inget storkrig mellan dem – men världen var nära.</p>
+      <div class="stations">
+        <button class="station" data-go="tl" type="button"><span class="emoji" aria-hidden="true">📅</span><b>Tidslinjen</b><small>dra händelserna i rätt ordning</small><i id="star-tl"></i></button>
+        <button class="station" data-go="map" type="button"><span class="emoji" aria-hidden="true">🗺️</span><b>Blockkartan</b><small>måla Europa år 1975</small><i id="star-map"></i></button>
+        <button class="station" data-go="chain" type="button"><span class="emoji" aria-hidden="true">🔗</span><b>Orsak och följd</b><small>bygg kedjor av händelser</small><i id="star-chain"></i></button>
+        <button class="station" data-go="space" type="button"><span class="emoji" aria-hidden="true">🚀</span><b>Rymdkapplöpningen</b><small>vem var först – USA eller Sovjet?</small><i id="star-space"></i></button>
+        <button class="station" data-go="src" type="button"><span class="emoji" aria-hidden="true">🖼️</span><b>Källan</b><small>granska propaganda och tal</small><i id="star-src"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">📝</span><b>Slutprovet</b><small>åtta blandade frågor</small><i id="star-quiz"></i></button>
+      </div>
+      <div class="row"><button class="secondary" data-go="info" type="button">För läraren</button></div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten. Affischerna är nyritade i samma stil som tidens propaganda – inga riktiga bilder.</p>
+    </section>
+
+    <!-- Station 1: timeline -->
+    <section class="screen" id="tl" hidden>
+      <h2>Tidslinjen <span class="count" id="tl-count"></span></h2>
+      <div class="play" id="tl-play">
+        <p class="task">Dra händelserna i ordning – <b>tidigast överst</b>. Du kan också använda pilarna.</p>
+        <ol class="sortlist" id="tl-list"></ol>
+        <p class="feedback" id="tl-fb" aria-live="assertive"></p>
+        <div class="row"><button class="primary" id="tl-check" type="button">Kontrollera</button><button class="primary" id="tl-next" type="button" hidden>Nästa</button></div>
+      </div>
+      <div class="result" id="tl-res" hidden></div>
+    </section>
+
+    <!-- Station 2: the map of the blocs -->
+    <section class="screen" id="map" hidden>
+      <h2>Blockkartan <span class="count">Europa 1975</span></h2>
+      <div class="play" id="map-play">
+        <p class="task">Välj en färg och tryck på rutorna med <b>?</b>. Vilket block hörde landet till år 1975?</p>
+        <div class="brushes" role="radiogroup" aria-label="Välj block">
+          <button type="button" class="brush b-N" data-b="N" role="radio" aria-checked="true"><span class="mark">N</span> Nato</button>
+          <button type="button" class="brush b-W" data-b="W" role="radio" aria-checked="false"><span class="mark">W</span> Warszawapakten</button>
+          <button type="button" class="brush b-U" data-b="U" role="radio" aria-checked="false"><span class="mark">–</span> Utanför</button>
+        </div>
+        <div class="mapgrid" id="map-grid"></div>
+        <p class="fine">Schematisk karta: rutorna visar ungefär var länderna ligger, inte hur stora de är.</p>
+        <p class="feedback" id="map-fb" aria-live="assertive"></p>
+        <div class="row"><button class="primary" id="map-check" type="button" disabled>Kontrollera</button><button class="primary" id="map-next" type="button" hidden>Se resultatet</button></div>
+      </div>
+      <div class="result" id="map-res" hidden></div>
+    </section>
+
+    <!-- Station 3: cause and consequence -->
+    <section class="screen" id="chain" hidden>
+      <h2>Orsak och följd <span class="count" id="chain-count"></span></h2>
+      <div class="play" id="chain-play">
+        <p class="task">Tryck på korten i ordning: först <b>orsaken</b>, sedan <b>händelsen</b>, sist <b>följden</b>. Tryck på ett lagt kort för att ta tillbaka det.</p>
+        <div class="slots" id="chain-slots"></div>
+        <div class="pool" id="chain-pool"></div>
+        <p class="feedback" id="chain-fb" aria-live="assertive"></p>
+        <div class="row"><button class="primary" id="chain-check" type="button" disabled>Kontrollera</button><button class="primary" id="chain-next" type="button" hidden>Nästa</button></div>
+      </div>
+      <div class="result" id="chain-res" hidden></div>
+    </section>
+
+    <!-- Station 4: the space race -->
+    <section class="screen" id="space" hidden>
+      <h2>Rymdkapplöpningen <span class="count" id="space-count"></span></h2>
+      <div class="play" id="space-play">
+        <p class="task">Vem var först? Dra varje kort till rätt sida – eller tryck på kortet och sedan på en sida.</p>
+        <div class="pool" id="space-pool"></div>
+        <div class="zones">
+          <div class="zone z-W" id="space-W"><button type="button" class="zonehead" data-z="W"><span class="mark">☆</span> Sovjet först</button></div>
+          <div class="zone z-N" id="space-N"><button type="button" class="zonehead" data-z="N"><span class="mark">▲</span> USA först</button></div>
+        </div>
+        <p class="feedback" id="space-fb" aria-live="assertive"></p>
+        <div class="row"><button class="primary" id="space-check" type="button" disabled>Kontrollera</button><button class="primary" id="space-next" type="button" hidden>Se resultatet</button></div>
+      </div>
+      <div class="result" id="space-res" hidden></div>
+    </section>
+
+    <!-- Station 5: sources -->
+    <section class="screen" id="src" hidden>
+      <h2>Källan <span class="count" id="src-count"></span></h2>
+      <div class="play" id="src-play">
+        <div class="source" id="src-box"></div>
+        <p class="question" id="src-q"></p>
+        <div class="choices" id="src-choices"></div>
+        <p class="feedback" id="src-fb" aria-live="assertive"></p>
+        <div class="row"><button class="primary" id="src-next" type="button" hidden>Nästa</button></div>
+      </div>
+      <div class="result" id="src-res" hidden></div>
+    </section>
+
+    <!-- The final quiz -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutprovet <span class="count" id="q-count"></span></h2>
+      <p class="question" id="q-text"></p>
+      <div class="choices" id="q-choices"></div>
+      <p class="feedback" id="q-fb" aria-live="assertive"></p>
+      <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+    </section>
+
+    <!-- Teacher info -->
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card">
+        <h3>Vad appen tränar (Lgr22, historia 7–9)</h3>
+        <ul>
+          <li><b>HI.7-9.3.2</b> – Kalla krigets konflikter samt nya maktförhållanden och utmaningar i världen efter det kalla krigets slut.</li>
+          <li><b>HI.7-9.3.4</b> – Tolkning av historiska källor från tidsperioden och granskning utifrån källkritiska kriterier. Värdering av källornas relevans utifrån historiska frågor.</li>
+        </ul>
+        <h3>Så kan du använda den på en lektion</h3>
+        <ol>
+          <li>Starta med Tidslinjen och Blockkartan (10 min) för att få kronologin och geografin på plats.</li>
+          <li>Låt eleverna i par göra Orsak och följd och diskutera varför varje kedja hänger ihop.</li>
+          <li>Avsluta med Källan: jämför affischerna, fråga vem som gjort dem och vilken fråga de kan svara på.</li>
+        </ol>
+        <h3>Om innehållet</h3>
+        <p>Stationerna tar upp blocken och Berlinmuren (1961–1989), kapprustningen och Kubakrisen (1962), rymdkapplöpningen, avkoloniseringen, Sveriges alliansfrihet och Sovjetunionens fall (1991). Affischerna är nyritade i samma stil som tidens propaganda och är inga kopior av verkliga affischer. Citaten är översatta till svenska.</p>
+        <p>Varje runda har 5–8 uppgifter som slumpas ur en större bank. Efter ett fel visas en förklaring. Stjärnorna sparas bara på enheten.</p>
+      </div>
+      <div class="row"><button class="secondary" data-go="home" type="button">Till stationerna</button></div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
